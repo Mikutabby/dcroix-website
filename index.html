@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>D CROIX — Quiet Luxury</title>
+  <meta name="description" content="D CROIX — Lujo silencioso. Diseños que perduran. Calidad que se siente. Moda premium inspirada en la estética europea contemporánea.">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous">
+
+  <style>
+    /* ===== RESET & BASE ===== */
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0a0a0a;
+      color: #f5f0eb;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0a0a0a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c9a84c;
+      border-radius: 3px;
+    }
+
+    /* ===== MARBLE TEXTURE OVERLAY ===== */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(200, 180, 150, 0.015) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 20%, rgba(255, 255, 255, 0.008) 0%, transparent 50%),
+        radial-gradient(ellipse at 50% 80%, rgba(180, 160, 140, 0.01) 0%, transparent 50%),
+        repeating-linear-gradient(
+          90deg,
+          transparent,
+          transparent 2px,
+          rgba(255, 255, 255, 0.003) 2px,
+          rgba(255, 255, 255, 0.003) 3px
+        );
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ===== UTILITY ===== */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section {
+      padding: 120px 0;
+      position: relative;
+    }
+
+    .section-divider {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, #c9a84c, transparent);
+      margin: 0 auto 40px;
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1.15;
+      color: #f5f0eb;
+      letter-spacing: -0.02em;
+    }
+
+    .section-subtitle {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.95rem, 1.3vw, 1.1rem);
+      font-weight: 300;
+      color: #8a8a8a;
+      line-height: 1.8;
+      margin-top: 20px;
+      max-width: 620px;
+    }
+
+    .gold-text {
+      background: linear-gradient(135deg, #c9a84c 0%, #d4af37 40%, #c9a84c 70%, #b8962e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .gold-border {
+      border-color: #c9a84c;
+    }
+
+    /* ===== REVEAL ANIMATION ===== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+                  transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+    .reveal-delay-5 { transition-delay: 0.5s; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 24px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+      transition: all 0.4s ease;
+    }
+
+    .navbar.scrolled {
+      background: rgba(10, 10, 10, 0.92);
+      backdrop-filter: blur(12px);
+      padding: 16px 48px;
+    }
+
+    .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      letter-spacing: 3px;
+      color: #f5f0eb;
+      text-decoration: none;
+    }
+
+    .navbar-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .navbar-links a {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #f5f0eb;
+      text-decoration: none;
+      transition: color 0.3s ease;
+      opacity: 0.7;
+    }
+
+    .navbar-links a:hover {
+      color: #c9a84c;
+      opacity: 1;
+    }
+
+    .navbar-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .navbar-toggle span {
+      width: 24px;
+      height: 1.5px;
+      background: #f5f0eb;
+      transition: all 0.3s ease;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      padding: 120px 24px 60px;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(201, 168, 76, 0.04) 0%, transparent 60%),
+        radial-gradient(ellipse at 50% 80%, rgba(10, 10, 10, 0.8) 0%, transparent 40%);
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(to top, #0a0a0a, transparent);
+      pointer-events: none;
+    }
+
+    .hero-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 10vw, 7rem);
+      font-weight: 600;
+      letter-spacing: 16px;
+      color: #f5f0eb;
+      line-height: 1;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+      opacity: 0;
+      animation: fadeInDown 1.2s ease 0.5s forwards;
+    }
+
+    .hero-brand-line {
+      width: 80px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+      margin: 24px auto;
+      animation: fadeIn 1.5s ease 0.3s forwards;
+      opacity: 0;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.8rem);
+      font-weight: 400;
+      font-style: italic;
+      color: #8a8a8a;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeInUp 1s ease 0.8s forwards;
+    }
+
+    .hero-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(0.85rem, 1.1vw, 1rem);
+      font-weight: 300;
+      color: #6b6b6b;
+      max-width: 500px;
+      margin: 0 auto 40px;
+      line-height: 1.8;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1s forwards;
+    }
+
+    .hero-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.9rem, 1.3vw, 1.1rem);
+      font-style: italic;
+      color: #8a8a8a;
+      margin-bottom: 48px;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.2s forwards;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 16px 48px;
+      border: 1px solid #c9a84c;
+      background: transparent;
+      color: #f5f0eb;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.5s ease;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.4s forwards;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(201, 168, 76, 0.1), transparent);
+      transition: left 0.6s ease;
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary:hover {
+      background: rgba(201, 168, 76, 0.08);
+      border-color: #d4af37;
+      box-shadow:
+        0 0 20px rgba(201, 168, 76, 0.1),
+        0 0 40px rgba(201, 168, 76, 0.05);
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      animation: fadeIn 1.5s ease 1.8s forwards;
+    }
+
+    .hero-scroll span {
+      font-size: 0.6rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #6b6b6b;
+    }
+
+    .hero-scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, #c9a84c, transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    /* ===== LOGO SHOWCASE ===== */
+    .logo-showcase {
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(201, 168, 76, 0.03) 0%, transparent 60%),
+        #0a0a0a;
+      padding: 60px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .logo-showcase::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(200, 180, 150, 0.02) 0%, transparent 50%),
+        radial-gradient(ellipse at 70% 50%, rgba(201, 168, 76, 0.015) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .logo-showcase-inner {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    .logo-showcase-img {
+      width: 100%;
+      max-width: 600px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      filter: drop-shadow(0 0 40px rgba(201, 168, 76, 0.06));
+    }
+
+    .logo-showcase-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+      margin: 32px auto 20px;
+    }
+
+    .logo-showcase-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(0.8rem, 1.2vw, 1rem);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      color: #6b6b6b;
+      font-weight: 300;
+    }
+
+    /* ===== ESSENCE SECTION ===== */
+    .essence {
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(201, 168, 76, 0.02) 0%, transparent 50%),
+        linear-gradient(180deg, #0a0a0a, #0f0f0f);
+    }
+
+    .essence-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .essence-visual {
+      position: relative;
+      height: 500px;
+      background:
+        radial-gradient(ellipse at center, rgba(201, 168, 76, 0.06) 0%, transparent 60%),
+        linear-gradient(135deg, #0f0f0f, #141414);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(201, 168, 76, 0.08);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .essence-visual.has-image::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        linear-gradient(135deg, rgba(10, 10, 10, 0.7) 0%, rgba(10, 10, 10, 0.3) 50%, rgba(10, 10, 10, 0.6) 100%);
+      z-index: 1;
+    }
+
+    .essence-visual::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background:
+        conic-gradient(from 0deg, transparent, rgba(201, 168, 76, 0.03), transparent, rgba(201, 168, 76, 0.03), transparent);
+      animation: rotateSlow 30s linear infinite;
+    }
+
+    .essence-visual-text {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 400;
+      font-style: italic;
+      color: rgba(245, 240, 235, 0.06);
+      text-align: center;
+      line-height: 1.4;
+      position: relative;
+      z-index: 2;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+    }
+
+    /* ===== IMAGE OVERLAY HELPER ===== */
+    .img-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+
+    .img-overlay-dark {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.3) 50%, rgba(10, 10, 10, 0.1) 100%);
+      z-index: 1;
+    }
+
+    .img-overlay-gold {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, rgba(201, 168, 76, 0.08) 0%, transparent 50%, rgba(201, 168, 76, 0.04) 100%);
+      z-index: 1;
+    }
+
+    /* ===== ABOUT SECTION ===== */
+    .about {
+      background: #0f0f0f;
+    }
+
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about-text {
+      font-size: clamp(1.05rem, 1.4vw, 1.2rem);
+      font-weight: 300;
+      color: #b0a8a0;
+      line-height: 1.9;
+      margin-top: 24px;
+    }
+
+    /* ===== PHILOSOPHY ===== */
+    .philosophy {
+      background:
+        radial-gradient(ellipse at 70% 30%, rgba(201, 168, 76, 0.015) 0%, transparent 50%),
+        #0a0a0a;
+    }
+
+    .philosophy-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      font-weight: 400;
+      font-style: italic;
+      text-align: center;
+      color: #f5f0eb;
+      max-width: 800px;
+      margin: 0 auto 60px;
+      line-height: 1.4;
+      position: relative;
+    }
+
+    .philosophy-quote::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 6rem;
+      color: rgba(201, 168, 76, 0.15);
+      position: absolute;
+      top: -40px;
+      left: -20px;
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+
+    .value-item {
+      text-align: center;
+      padding: 32px 20px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.02);
+      transition: all 0.4s ease;
+    }
+
+    .value-item:hover {
+      border-color: rgba(201, 168, 76, 0.35);
+      background: rgba(201, 168, 76, 0.05);
+      transform: translateY(-4px);
+      box-shadow:
+        0 0 15px rgba(201, 168, 76, 0.06),
+        0 0 40px rgba(201, 168, 76, 0.03);
+    }
+
+    .value-item .gold-dot {
+      width: 6px;
+      height: 6px;
+      background: #c9a84c;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+    }
+
+    .value-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #f5f0eb;
+      letter-spacing: 1px;
+    }
+
+    /* ===== COLLECTION ===== */
+    .collection {
+      background:
+        linear-gradient(180deg, #0f0f0f, #0a0a0a);
+    }
+
+    .collection-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .collection-card {
+      position: relative;
+      height: 480px;
+      background: #141414;
+      background-size: cover;
+      background-position: center;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 32px;
+      overflow: hidden;
+      transition: all 0.5s ease;
+      cursor: pointer;
+    }
+
+    .collection-card.has-bg::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(10, 10, 10, 0.92) 0%, rgba(10, 10, 10, 0.3) 50%, rgba(10, 10, 10, 0.1) 100%);
+      z-index: 1;
+    }
+
+    .collection-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(to top, rgba(10, 10, 10, 0.9) 0%, transparent 60%);
+      z-index: 1;
+    }
+
+    .collection-card::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background:
+        radial-gradient(ellipse at center, rgba(201, 168, 76, 0.15) 0%, rgba(201, 168, 76, 0.03) 40%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      z-index: 1;
+    }
+
+    .collection-card:hover::after {
+      opacity: 1;
+    }
+
+    .collection-card:hover {
+      border-color: rgba(201, 168, 76, 0.4);
+      transform: translateY(-4px);
+      box-shadow:
+        0 0 20px rgba(201, 168, 76, 0.08),
+        0 0 60px rgba(201, 168, 76, 0.04),
+        inset 0 0 30px rgba(201, 168, 76, 0.03);
+    }
+
+    .collection-card-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .collection-card-icon {
+      font-size: 2rem;
+      margin-bottom: 12px;
+      opacity: 0.4;
+    }
+
+    .collection-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 500;
+      color: #f5f0eb;
+      margin-bottom: 8px;
+    }
+
+    .collection-card p {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: #8a8a8a;
+      line-height: 1.6;
+    }
+
+    .collection-card .card-line {
+      width: 30px;
+      height: 1px;
+      background: #c9a84c;
+      margin-bottom: 16px;
+      transition: width 0.4s ease;
+    }
+
+    .collection-card:hover .card-line {
+      width: 60px;
+    }
+
+    /* ===== EXPERIENCE ===== */
+    .experience {
+      background:
+        radial-gradient(ellipse at 50% 50%, rgba(201, 168, 76, 0.02) 0%, transparent 50%),
+        #0f0f0f;
+      text-align: center;
+    }
+
+    .experience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 48px;
+      margin-top: 60px;
+    }
+
+    .exp-item {
+      transition: all 0.4s ease;
+      padding: 16px;
+      border-radius: 2px;
+    }
+
+    .exp-item:hover {
+      background: rgba(201, 168, 76, 0.03);
+      box-shadow: 0 0 20px rgba(201, 168, 76, 0.04);
+      transform: translateY(-2px);
+    }
+
+    .exp-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #f5f0eb;
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+
+    .exp-item p {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: #8a8a8a;
+    }
+
+    /* ===== PALETTE ===== */
+    .palette {
+      background: #0a0a0a;
+      text-align: center;
+    }
+
+    .palette-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .palette-item {
+      padding: 40px 16px;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .palette-item:hover {
+      transform: translateY(-8px);
+    }
+
+    .palette-item:hover .palette-swatch {
+      box-shadow: 0 0 20px rgba(201, 168, 76, 0.15);
+    }
+
+    .palette-swatch {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.4s ease;
+    }
+
+    .palette-item:hover .palette-swatch {
+      transform: scale(1.15);
+    }
+
+    .palette-item h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .palette-item p {
+      font-size: 0.7rem;
+      color: #6b6b6b;
+      font-style: italic;
+    }
+
+    /* ===== VISION MISSION ===== */
+    .vision-mission {
+      background: linear-gradient(180deg, #0a0a0a, #0f0f0f);
+    }
+
+    .vm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+    }
+
+    .vm-card {
+      padding: 48px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.015);
+      transition: all 0.4s ease;
+    }
+
+    .vm-card:hover {
+      border-color: rgba(201, 168, 76, 0.35);
+      background: rgba(201, 168, 76, 0.04);
+      box-shadow:
+        0 0 20px rgba(201, 168, 76, 0.06),
+        0 0 50px rgba(201, 168, 76, 0.03),
+        inset 0 0 30px rgba(201, 168, 76, 0.02);
+      transform: translateY(-2px);
+    }
+
+    .vm-card .vm-label {
+      font-size: 0.6rem;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: #c9a84c;
+      margin-bottom: 16px;
+    }
+
+    .vm-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 500;
+      color: #f5f0eb;
+      margin-bottom: 16px;
+    }
+
+    .vm-card p {
+      font-size: 0.9rem;
+      font-weight: 300;
+      color: #8a8a8a;
+      line-height: 1.8;
+    }
+
+    /* ===== PHRASES ===== */
+    .phrases {
+      background:
+        radial-gradient(ellipse at 30% 50%, rgba(201, 168, 76, 0.02) 0%, transparent 50%),
+        #0a0a0a;
+      text-align: center;
+    }
+
+    .phrases-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .phrase-item {
+      padding: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.015);
+      transition: all 0.4s ease;
+    }
+
+    .phrase-item:hover {
+      border-color: rgba(201, 168, 76, 0.3);
+      background: rgba(201, 168, 76, 0.04);
+      box-shadow:
+        0 0 15px rgba(201, 168, 76, 0.05),
+        0 0 40px rgba(201, 168, 76, 0.02);
+      transform: translateY(-2px);
+    }
+
+    .phrase-item p {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      color: #b0a8a0;
+      line-height: 1.5;
+    }
+
+    /* ===== FOOTER ===== */
+    .footer {
+      background: #070707;
+      padding: 80px 24px 40px;
+      border-top: 1px solid rgba(201, 168, 76, 0.06);
+      text-align: center;
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      font-weight: 600;
+      letter-spacing: 6px;
+      color: #f5f0eb;
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      font-size: 0.8rem;
+      font-weight: 300;
+      color: #6b6b6b;
+      font-style: italic;
+      margin-bottom: 32px;
+    }
+
+    .footer-divider {
+      width: 40px;
+      height: 1px;
+      background: #c9a84c;
+      margin: 0 auto 32px;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+
+    .footer-links a {
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #6b6b6b;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: #c9a84c;
+    }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .footer-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 50%;
+      color: #8a8a8a;
+      font-size: 1.1rem;
+      text-decoration: none;
+      transition: all 0.4s ease;
+    }
+
+    .footer-social a:hover {
+      border-color: #c9a84c;
+      color: #c9a84c;
+      background: rgba(201, 168, 76, 0.06);
+      box-shadow: 0 0 20px rgba(201, 168, 76, 0.08);
+      transform: translateY(-3px);
+    }
+
+    .footer-copy {
+      font-size: 0.7rem;
+      color: #4a4a4a;
+    }
+
+    /* Hero Social */
+    .hero-social {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 32px;
+      opacity: 0;
+      animation: fadeInUp 1s ease 1.6s forwards;
+    }
+
+    .hero-social a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 50%;
+      color: #6b6b6b;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.4s ease;
+    }
+
+    .hero-social a:hover {
+      border-color: #c9a84c;
+      color: #c9a84c;
+      background: rgba(201, 168, 76, 0.06);
+      transform: translateY(-3px);
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes rotateSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .collection-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .essence-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .essence-visual {
+        height: 350px;
+        order: -1;
+      }
+
+      .vm-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 20px 24px;
+      }
+
+      .navbar-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        flex-direction: column;
+        background: rgba(10, 10, 10, 0.98);
+        padding: 24px;
+        gap: 20px;
+        text-align: center;
+      }
+
+      .navbar-links.open {
+        display: flex;
+      }
+
+      .navbar-toggle {
+        display: flex;
+      }
+
+      .section {
+        padding: 80px 0;
+      }
+
+      .hero-brand {
+        letter-spacing: 8px;
+      }
+
+      .collection-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .collection-card {
+        height: 360px;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .essence-visual {
+        height: 280px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero {
+        padding: 100px 16px 40px;
+      }
+
+      .hero-brand {
+        letter-spacing: 4px;
+      }
+
+      .btn-primary {
+        padding: 14px 32px;
+        font-size: 0.65rem;
+      }
+
+      .palette-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .phrases-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .values-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .experience-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <a href="#logo" class="navbar-brand">
+      <img src="assets/images/logo.jpeg" alt="D CROIX" style="height: 24px; width: auto; vertical-align: middle; margin-right: 8px;">
+      D CROIX
+    </a>
+    <button class="navbar-toggle" id="navToggle" aria-label="Menú de navegación">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="navbar-links" id="navLinks">
+      <li><a href="#logo">Logo</a></li>
+      <li><a href="#essence">Esencia</a></li>
+      <li><a href="#about">Marca</a></li>
+      <li><a href="#philosophy">Filosofía</a></li>
+      <li><a href="#collection">Colección</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="hero">
+    <h1 class="hero-brand">D CROIX</h1>
+    <div class="hero-brand-line"></div>
+    <p class="hero-tagline">Timeless Essence</p>
+    <p class="hero-desc">
+      Diseños que perduran. Calidad que se siente.
+    </p>
+    <p class="hero-quote">
+      Lujo sin esfuerzo. Elegancia que trasciende.
+    </p>
+    <a href="#collection" class="btn-primary">Descubrir Colección</a>
+    <div class="hero-social">
+      <a href="https://www.facebook.com/share/1adsbHgTj3/" target="_blank" rel="noopener" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://www.instagram.com/dcroix___?igsh=MTlxc2NlaTYxbXE4bQ==" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+    </div>
+    <div class="hero-scroll">
+      <span>Descubre</span>
+      <div class="hero-scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ===== LOGO SHOWCASE ===== -->
+  <section class="section logo-showcase" id="logo">
+    <div class="logo-showcase-inner reveal">
+      <img src="assets/images/logo.jpeg" alt="D CROIX" class="logo-showcase-img">
+      <div class="logo-showcase-line"></div>
+      <p class="logo-showcase-text">D CROIX</p>
+    </div>
+  </section>
+
+  <!-- ===== ESSENCE ===== -->
+  <section class="section essence" id="essence">
+    <div class="container">
+      <div class="essence-grid">
+        <div class="essence-content reveal">
+          <p class="section-label">Nuestra Esencia</p>
+          <h2 class="section-title">Quiet Luxury</h2>
+          <p class="section-subtitle">
+            En un mundo saturado de ruido visual y tendencias pasajeras, D CROIX apuesta por lo esencial.
+            Cada pieza está diseñada para transmitir exclusividad, identidad y sofisticación desde la simplicidad.
+          </p>
+          <p style="font-family: 'Playfair Display', serif; font-style: italic; color: #8a8a8a; margin-top: 32px; font-size: 1.1rem;">
+            No seguimos tendencias.<br>
+            <span class="gold-text">Creamos presencia.</span>
+          </p>
+        </div>
+        <div class="essence-visual reveal reveal-delay-2 has-image" style="background-image: url('assets/images/clase.jpeg');">
+          <div class="essence-visual-text">
+            D CROIX<br>
+            <span style="font-size: 0.5em; letter-spacing: 4px;">QUIET LUXURY</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="about-content reveal">
+        <p class="section-label">Sobre la Marca</p>
+        <h2 class="section-title">¿Qué es D CROIX?</h2>
+        <div class="section-divider"></div>
+        <p class="about-text">
+          D CROIX es una marca de moda premium inspirada en la estética europea contemporánea.
+          Nuestra identidad combina minimalismo, elegancia y lujo moderno para crear prendas
+          con carácter atemporal.
+        </p>
+        <p class="about-text" style="margin-top: 16px; color: #8a8a8a;">
+          Cada colección refleja una visión clara:<br>
+          <span style="font-family: 'Playfair Display', serif; font-style: italic; color: #b0a8a0;">
+            menos exceso, más esencia.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHILOSOPHY ===== -->
+  <section class="section philosophy" id="philosophy">
+    <div class="container">
+      <p class="section-label reveal" style="text-align: center;">Filosofía</p>
+      <div class="philosophy-quote reveal">
+        El verdadero lujo es sentirse diferente<br>
+        sin necesidad de demostrarlo.
+      </div>
+
+      <div class="values-grid">
+        <div class="value-item reveal reveal-delay-1">
+          <div class="gold-dot"></div>
+          <h4>Estética limpia</h4>
+        </div>
+        <div class="value-item reveal reveal-delay-2">
+          <div class="gold-dot"></div>
+          <h4>Calidad auténtica</h4>
+        </div>
+        <div class="value-item reveal reveal-delay-3">
+          <div class="gold-dot"></div>
+          <h4>Diseño atemporal</h4>
+        </div>
+        <div class="value-item reveal reveal-delay-4">
+          <div class="gold-dot"></div>
+          <h4>Exclusividad silenciosa</h4>
+        </div>
+        <div class="value-item reveal reveal-delay-5">
+          <div class="gold-dot"></div>
+          <h4>Elegancia moderna</h4>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== COLLECTION ===== -->
+  <section class="section collection" id="collection">
+    <div class="container">
+      <div class="collection-header reveal">
+        <p class="section-label">Colección Destacada</p>
+        <h2 class="section-title">Timeless Essence</h2>
+        <p class="section-subtitle" style="margin: 16px auto 0;">
+          Una colección diseñada para permanecer.
+        </p>
+      </div>
+
+      <div class="collection-grid">
+        <div class="collection-card reveal reveal-delay-1" style="background-image: url('assets/images/ropa1.jpeg');">
+          <div class="img-overlay-dark"></div>
+          <div class="collection-card-content">
+            <div class="card-line"></div>
+            <h3>Jerseys</h3>
+            <p>Diseño deportivo elevado con estética premium.</p>
+          </div>
+        </div>
+        <div class="collection-card reveal reveal-delay-2" style="background-image: url('assets/images/ropa2.jpeg');">
+          <div class="img-overlay-dark"></div>
+          <div class="collection-card-content">
+            <div class="card-line"></div>
+            <h3>Linen Shirts</h3>
+            <p>Lino europeo ligero, fresco y excepcionalmente suave.</p>
+          </div>
+        </div>
+        <div class="collection-card reveal reveal-delay-3" style="background-image: url('assets/images/ropa3.jpeg');">
+          <div class="img-overlay-dark"></div>
+          <div class="collection-card-content">
+            <div class="card-line"></div>
+            <h3>Tailored Trousers</h3>
+            <p>Sastrería moderna con caída impecable y confort absoluto.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== EXPERIENCE ===== -->
+  <section class="section experience" id="experience">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Experiencia D CROIX</p>
+        <h2 class="section-title">Diseñado para destacar<br>sin esfuerzo</h2>
+        <p class="section-subtitle" style="margin: 16px auto 0;">
+          Cada detalle refleja precisión.
+        </p>
+      </div>
+
+      <div class="experience-grid">
+        <div class="exp-item reveal reveal-delay-1">
+          <h4>Materiales premium</h4>
+          <p>Selección de los mejores tejidos europeos</p>
+        </div>
+        <div class="exp-item reveal reveal-delay-2">
+          <h4>Estética minimalista</h4>
+          <p>Líneas limpias que trascienden temporadas</p>
+        </div>
+        <div class="exp-item reveal reveal-delay-3">
+          <h4>Siluetas limpias</h4>
+          <p>Cortes precisos que abrazan el cuerpo</p>
+        </div>
+        <div class="exp-item reveal reveal-delay-4">
+          <h4>Acabados sofisticados</h4>
+          <p>Cada detalle es una declaración de intención</p>
+        </div>
+        <div class="exp-item reveal reveal-delay-5">
+          <h4>Identidad exclusiva</h4>
+          <p>Para quienes entienden el verdadero lujo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PALETTE ===== -->
+  <section class="section palette" id="palette">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Paleta de Marca</p>
+        <h2 class="section-title">Cromática esencial</h2>
+      </div>
+
+      <div class="palette-grid">
+        <div class="palette-item reveal reveal-delay-1">
+          <div class="palette-swatch" style="background: #0a0a0a; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.1);"></div>
+          <h4 style="color: #f5f0eb;">Negro</h4>
+          <p>Elegancia y poder</p>
+        </div>
+        <div class="palette-item reveal reveal-delay-2">
+          <div class="palette-swatch" style="background: #d4c5a9;"></div>
+          <h4 style="color: #d4c5a9;">Beige</h4>
+          <p>Calidez y sofisticación</p>
+        </div>
+        <div class="palette-item reveal reveal-delay-3">
+          <div class="palette-swatch" style="background: linear-gradient(135deg, #c9a84c, #d4af37);"></div>
+          <h4 class="gold-text">Dorado</h4>
+          <p>Exclusividad y lujo</p>
+        </div>
+        <div class="palette-item reveal reveal-delay-4">
+          <div class="palette-swatch" style="background: #6b6b6b;"></div>
+          <h4 style="color: #8a8a8a;">Gris humo</h4>
+          <p>Equilibrio moderno</p>
+        </div>
+        <div class="palette-item reveal reveal-delay-5">
+          <div class="palette-swatch" style="background: #f5f0eb;"></div>
+          <h4 style="color: #f5f0eb;">Blanco</h4>
+          <p>Pureza y minimalismo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== VISION & MISSION ===== -->
+  <section class="section vision-mission" id="vision">
+    <div class="container">
+      <div class="vm-grid">
+        <div class="vm-card reveal reveal-delay-1">
+          <div class="vm-label">Visión</div>
+          <h3>Proyección global</h3>
+          <p>
+            Convertir a D CROIX en un referente de lujo moderno dentro de la moda
+            latinoamericana con proyección internacional.
+          </p>
+        </div>
+        <div class="vm-card reveal reveal-delay-2">
+          <div class="vm-label">Misión</div>
+          <h3>Crear legado</h3>
+          <p>
+            Crear prendas premium que representen elegancia contemporánea,
+            minimalismo y lujo silencioso.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PHRASES ===== -->
+  <section class="section phrases" id="phrases">
+    <div class="container">
+      <div class="reveal">
+        <p class="section-label">Frases de Marca</p>
+        <h2 class="section-title">El lenguaje D CROIX</h2>
+      </div>
+
+      <div class="phrases-grid">
+        <div class="phrase-item reveal reveal-delay-1"><p>"El lujo no necesita llamar la atención."</p></div>
+        <div class="phrase-item reveal reveal-delay-2"><p>"Elegancia que trasciende."</p></div>
+        <div class="phrase-item reveal reveal-delay-3"><p>"Quiet Luxury."</p></div>
+        <div class="phrase-item reveal reveal-delay-4"><p>"Menos ruido. Más presencia."</p></div>
+        <div class="phrase-item reveal reveal-delay-5"><p>"Diseñado para permanecer."</p></div>
+        <div class="phrase-item reveal reveal-delay-1"><p>"Exclusividad en cada detalle."</p></div>
+        <div class="phrase-item reveal reveal-delay-2"><p>"La sofisticación está en lo esencial."</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-brand">D CROIX</div>
+    <p class="footer-tagline">Quiet Luxury — Elegancia que trasciende</p>
+    <div class="footer-divider"></div>
+    <div class="footer-social">
+      <a href="https://www.facebook.com/share/1adsbHgTj3/" target="_blank" rel="noopener" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://www.instagram.com/dcroix___?igsh=MTlxc2NlaTYxbXE4bQ==" target="_blank" rel="noopener" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+    </div>
+    <div class="footer-links">
+      <a href="#logo">Logo</a>
+      <a href="#essence">Esencia</a>
+      <a href="#about">Marca</a>
+      <a href="#philosophy">Filosofía</a>
+      <a href="#collection">Colección</a>
+      <a href="#vision">Visión</a>
+    </div>
+    <p class="footer-copy">&copy; 2026 D CROIX. Todos los derechos reservados.</p>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+    // ===== NAVBAR SCROLL EFFECT =====
+    const navbar = document.getElementById('navbar');
+    let lastScroll = 0;
+
+    window.addEventListener('scroll', () => {
+      const currentScroll = window.pageYOffset;
+      if (currentScroll > 80) {
+        navbar.classList.add('scrolled');
+      } else {
+        navbar.classList.remove('scrolled');
+      }
+      lastScroll = currentScroll;
+    });
+
+    // ===== MOBILE NAV TOGGLE =====
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    navToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+
+    // Close nav on link click
+    document.querySelectorAll('.navbar-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+      });
+    });
+
+    // ===== SCROLL REVEAL ANIMATIONS =====
+    const revealElements = document.querySelectorAll('.reveal');
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          // Optionally unobserve after reveal
+          // revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+
+    revealElements.forEach(el => revealObserver.observe(el));
+
+    // ===== SMOOTH SCROLL FOR SAFARI =====
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    // ===== PARALLAX GOLDEN LINE ON HERO =====
+    document.addEventListener('mousemove', (e) => {
+      const hero = document.querySelector('.hero');
+      if (!hero) return;
+      const rect = hero.getBoundingClientRect();
+      if (e.clientY < rect.height) {
+        const x = (e.clientX / window.innerWidth) * 100;
+        const y = (e.clientY / rect.height) * 100;
+        hero.style.setProperty('--mouse-x', x + '%');
+        hero.style.setProperty('--mouse-y', y + '%');
+      }
+    });
+
+    console.log('✨ D CROIX — Quiet Luxury');
+    console.log('Elegancia que trasciende.');
+  </script>
+
+</body>
+</html>
